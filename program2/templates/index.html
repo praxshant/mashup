@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Mashup Service</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .box { width: 420px; padding: 20px; border: 1px solid #ccc; }
+    label { display:block; margin-top: 10px; }
+    input { width: 100%; padding: 8px; margin-top: 4px; }
+    button { margin-top: 14px; padding: 10px 14px; cursor:pointer; }
+    .err { color: #b00020; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Mashup Generator</h2>
+
+    {% if error %}
+      <div class="err">{{ error }}</div>
+    {% endif %}
+
+    <form action="/submit" method="post">
+      <label>Singer name</label>
+      <input name="singer" placeholder="Juice WRLD" required />
+
+      <label>Number of videos (must be > 10)</label>
+      <input name="videos" type="number" min="11" value="12" required />
+
+      <label>Duration per clip in seconds (must be > 20)</label>
+      <input name="duration" type="number" min="21" value="30" required />
+
+      <label>Email</label>
+      <input name="email" type="email" placeholder="you@example.com" required />
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
